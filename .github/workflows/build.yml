@@ -17,7 +17,8 @@ jobs:
       - name: Unzip game
         run: |
           mkdir -p www
-          unzip -o neon-dash-game.zip -d www
+          for z in *.zip; do echo "Unzipping $z"; unzip -o "$z" -d www; done
+          if [ -d models ]; then mkdir -p www/models && cp -r models/. www/models/; fi
           if [ ! -f www/index.html ]; then
             d=$(dirname "$(find www -name index.html | head -1)")
             cp -r "$d"/. www/
